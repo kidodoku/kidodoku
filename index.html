@@ -1,0 +1,81 @@
+# Huawei AppGallery Privacy Tag & Label Configuration Guide
+
+This guide contains the exact steps and details required to configure the **Privacy Label (Gizlilik Etiketi)** for **KidoDoku** on the Huawei Developer Console (AppGallery Connect).
+
+---
+
+## 1. App Data Collection Status (Veri Toplama Durumu)
+
+Our analysis of the KidoDoku codebase confirms:
+- **No Internet Access / Network Requests:** The game does not make any network requests.
+- **No Advertising SDKs:** `AdManager.gd` is simulated and does not connect to any ad networks.
+- **No Analytics / Telemetry SDKs:** No tracking, Firebase Analytics, Adjust, or AppsFlyer code is present.
+- **100% Offline Local Storage:** All user progress, score, and settings are saved strictly on the local device at `user://kidodoku_save.json`.
+
+**Therefore, the app collects ZERO user data.**
+
+---
+
+## 2. Step-by-Step AppGallery Privacy Tag Configuration
+
+When submitting or updating the app in **AppGallery Connect**, go to the **App Information** -> **Privacy Tag (Gizlilik Etiketi)** section and configure as follows:
+
+| Question / Field | Selected Option | Note / Explanation |
+| :--- | :--- | :--- |
+| **Does your app collect personal information?** *(Uygulamanız kişisel bilgi topluyor mu?)* | **No (Hayır)** | Since no data is collected, you can select "No" and proceed. |
+| **Does the app access device permissions?** *(Uygulama cihaz izinlerine erişiyor mu?)* | **No (Hayır)** | The game only runs in-memory and writes local save data, which does not require special dangerous permissions. |
+| **Is a Privacy Policy URL required?** *(Gizlilik Politikası URL'si gerekli mi?)* | **Yes (Evet)** | Huawei requires a valid URL for all apps. You must provide a link to a static page hosting the Privacy Policy (see the template below). |
+
+---
+
+## 3. Privacy Policy Template (Gizlilik Politikası Şablonu)
+
+Huawei AppGallery requires a **Privacy Policy URL**. You can host the following text on a simple web page (e.g., GitHub Pages, a personal site, or a Google Doc shared publicly).
+
+### English Version:
+```markdown
+# Privacy Policy for KidoDoku
+
+Last updated: July 14, 2026
+
+KidoDoku is built as a completely offline game. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you play our game.
+
+## 1. Information Collection and Use
+We do not collect, store, transmit, or share any personal information or device identifiers. 
+- All game progress, high scores, and audio settings are saved locally on your device.
+- No network connections are established, and no external servers are contacted.
+- No advertising networks, trackers, or analytics SDKs are integrated.
+
+## 2. Permissions
+The application does not request or require any sensitive device permissions (such as location, contacts, camera, or microphone).
+
+## 3. Children's Privacy
+Since KidoDoku does not collect any personal data, it is fully compliant with children's privacy regulations (including COPPA and GDPR). No children's data is ever collected or processed.
+
+## 4. Contact Us
+If you have any questions about this Privacy Policy, you can contact us at: kidodoku@gmail.com
+```
+
+### Turkish Version (Türkçe):
+```markdown
+# KidoDoku Gizlilik Politikası
+
+Son Güncelleme: 14 Temmuz 2026
+
+KidoDoku tamamen çevrimdışı (offline) çalışan bir oyundur. Bu gizlilik politikası, oyunumuzu oynarken kişisel verilerinizin toplanması ve kullanımı hakkındaki politikalarımızı açıklar.
+
+## 1. Bilgi Toplama ve Kullanımı
+Oyunumuz hiçbir kişisel bilgiyi veya cihaz kimliğini toplamaz, saklamaz, iletmez veya paylaşmaz.
+- Tüm oyun ilerlemesi, yüksek skorlar ve ses ayarları yalnızca cihazınızda yerel olarak saklanır.
+- İnternet bağlantısı kurulmaz ve harici sunucularla iletişim sağlanmaz.
+- Reklam ağları, takipçiler veya analiz (analitik) SDK'ları entegre edilmemiştir.
+
+## 2. İzinler
+Uygulama; konum, kişiler, kamera veya mikrofon gibi hassas cihaz izinlerini talep etmez ve kullanmaz.
+
+## 3. Çocukların Gizliliği
+KidoDoku hiçbir kişisel veri toplamadığı için çocukların gizliliğine yönelik düzenlemelere (COPPA ve KVKK dahil) tamamen uygundur.
+
+## 4. İletişim
+Bu Gizlilik Politikası ile ilgili sorularınız için bizimle iletişime geçebilirsiniz: kidodoku@gmail.com
+```
